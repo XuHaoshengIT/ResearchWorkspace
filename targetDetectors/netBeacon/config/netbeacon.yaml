@@ -1,0 +1,14 @@
+data:
+  benign_train: datasets/fuzzing/benign_train.pkl
+  benign_test: datasets/fuzzing/benign_test.pkl
+  malicious_train: datasets/fuzzing/malicious_train.pkl
+  malicious_test: datasets/fuzzing/malicious_test.pkl
+
+trainer:
+  train_per_class: 100
+  seed: 512
+
+model:
+  phases: [2, 4, 8]
+  depth: 9
+  top_features: 10

@@ -1,0 +1,33 @@
+# Benign Traffic-BERT training. Paths use the workspace root.
+trainer:
+  train_data_pth: [
+    datasets/mawi/202306111400.pcap.pkl
+  ]
+  test_data_pth: [
+    datasets/mawi/test.pkl
+  ]
+
+  timevocab_pth: datasets/trafficBertVocab/timevocab_56.pkl
+  sizevocab_pth: datasets/trafficBertVocab/sizevocab_1606.pkl
+  # resume from an existing checkpoint if it exists; null to start from scratch
+  load_save_pth: baselines/netMasquerade/pretrainedModels/BERTLM_mawi0611_sizebest.pth
+  # prefix; the trainer appends `_ep<N>.pth`, `_ipdbest.pth`, `_sizebest.pth`
+  model_save_pth: results/trafficBert/BERTLM_mawi0611
+  device: cuda:0
+  seed: 512
+  batch_size: 64
+  epochs: 300
+  log_frequency: 10
+  optimizer:
+    type: 'AdamW'
+    lr: 0.001
+    beta: [0.9, 0.999]
+    weight_decay: 0.01
+
+model:
+  seq_len: 512
+  hidden: 128
+  d_ff: 512
+  n_layers: 6
+  attn_heads: 8
+  dropout: 0.1

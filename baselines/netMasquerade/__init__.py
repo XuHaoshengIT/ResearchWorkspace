@@ -1,0 +1,1 @@
+"""Workspace-adapted NetMasquerade implementation."""

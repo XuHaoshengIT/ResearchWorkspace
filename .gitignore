@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# training artefacts
+/baselines/netMasquerade/advGenerate/checkpoints/
+/baselines/netMasquerade/advGenerate/environments/*/checkpoints/*
+!/baselines/netMasquerade/advGenerate/environments/*/checkpoints/.gitkeep
+
+# data
+/datasets/*
+/results/*
+/scripts/*
