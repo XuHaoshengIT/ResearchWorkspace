@@ -12,3 +12,22 @@ __pycache__/
 /datasets/*
 /results/*
 /scripts/*
+
+# local credentials and private key material
+.env
+.env.*
+!.env.example
+!.env.template
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+service-account*.json
+.aws/
+.ssh/
